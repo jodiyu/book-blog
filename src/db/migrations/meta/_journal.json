@@ -50,6 +50,13 @@
       "when": 1763877190370,
       "tag": "0006_giant_pestilence",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797568054575,
+      "tag": "0007_local_book_covers",
+      "breakpoints": true
     }
   ]
 }

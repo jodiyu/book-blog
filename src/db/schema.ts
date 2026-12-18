@@ -10,7 +10,7 @@ export const books = pgTable('books', {
   author: text('author').notNull(),
   quote: text('quote'),
   review: text('review'),
-  cover: text('cover').notNull(), // URL to image loaded from AWS
+  cover: text('cover').notNull(), // Local path under public/
   isFavorite: boolean('is_favorite').default(false).notNull(), // Favorites page
   genre: text('genre').notNull(),
   });

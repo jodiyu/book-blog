@@ -8,7 +8,6 @@
 
 // import { db } from "@/lib/db";
 // import { books } from "@/db/schema";
-// import { uploadImageToS3 } from "@/lib/s3";
 
 // // debugging: checking DATABASE_URL
 // console.log('DATABASE_URL exists:', !!process.env.DATABASE_URL);
@@ -117,7 +116,7 @@
 //       });
 
 //       if (!exists) { // if it doesn't exist, insert the book in the database
-//         const coverUrl = await uploadImageToS3(book.coverPath); // upload image to S3 and get the URL to insert into the database
+//         const coverUrl = book.coverPath.replace("./src/assets/", "/bookcovers/");
 //         await db.insert(books).values({
 //           title: book.title,
 //           author: book.author,
