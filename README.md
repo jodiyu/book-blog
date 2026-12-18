@@ -19,7 +19,6 @@ Book blog platform built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
 ## Project Structure
 ```plaintext
 ├── app
-│   ├── essays      -> Dynamic essay pages (slug based)
 │   ├── favorites
 │   └── contact
 |   └── api         -> API routes

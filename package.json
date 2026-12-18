@@ -9,8 +9,7 @@
     "lint": "next lint",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx ./src/db/migrate.ts",
-    "seed-book": "dotenv -e .env.local -- tsx ./src/scripts/seedBooks.ts",
-    "seed-essay": "dotenv -e .env.local -- tsx ./src/scripts/seedEssays.ts"
+    "seed-book": "dotenv -e .env.local -- tsx ./src/scripts/seedBooks.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
