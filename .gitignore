@@ -39,6 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-src/app/essays/\[slug]/page.tsx
-src/app/essays/page.tsx
-src/app/favorites/page.tsx
