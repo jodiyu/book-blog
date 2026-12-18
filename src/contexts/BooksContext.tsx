@@ -10,7 +10,6 @@ type Book = {
     quote?: string;
     review?: string;
     cover: string;
-    isFavorite: boolean;
     genre: string;
 };
 

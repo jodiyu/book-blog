@@ -41,3 +41,4 @@ yarn-error.log*
 next-env.d.ts
 src/app/essays/\[slug]/page.tsx
 src/app/essays/page.tsx
+src/app/favorites/page.tsx

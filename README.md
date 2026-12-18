@@ -19,8 +19,7 @@ Book blog platform built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
 ## Project Structure
 ```plaintext
 ├── app
-│   ├── favorites
-│   └── contact
+│   ├── about
 |   └── api         -> API routes
 │       
 ├── components      -> Reusable UI components

@@ -9,9 +9,6 @@ export function Header() {
                     <Link href="/">
                         <Button variant="ghost">Reviews</Button>
                     </Link>
-                    <Link href="/favorites">
-                        <Button variant="ghost">Favorites</Button>
-                    </Link>
                     <Link href="/about">
                         <Button variant="ghost">About</Button>
                     </Link>
