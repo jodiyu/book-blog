@@ -17,8 +17,9 @@ const defaultQuotes: Quote[] = [
   { text: "I believe you into being.", author: "The Handmaid's Tale"},
   { text: "I don’t know what’s wrong with me, says Marianne. I don’t know why I can’t be like normal people", author: "Normal People"},
   { text: "Someday, no one will remember that she ever existed, I wrote in my notebook, and then, or that I did. Because memories fall apart, too.", author: "Looking for Alaska"},
-  { text: "I am a sick man... I am a spiteful man. I am an unattractive man", author: "Notes from Underground"}
-  
+  { text: "I am a sick man... I am a spiteful man. I am an unattractive man", author: "Notes from Underground"},
+  { text: "Here is my life that did not become, a place to which I return and return…", author: "Reading with Patrick"},
+  { text: "He feels, as he increasingly does, that his life is something that has happened to him, rather than something he has had any role in creating", author: "A Little Life"}
 ];
 
 interface RandomQuoteProps {
