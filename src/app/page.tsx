@@ -6,6 +6,7 @@ import BookModal from '@/components/BookModal';
 import Marquee from '@/components/ui/marquee';
 import CaseStudyCard from '@/components/ui/case-study-card';
 import RandomQuote from '@/components/ui/random-quote';
+import { useCarousel } from '@/contexts/CarouselContext';
 
 type Book = {
     id: number;
@@ -40,6 +41,7 @@ function chunkBooks<Book>(array: Book[], chunkSize:number): Book[][] {
 export default function Library() {
     // Get books from context (cached globally)
     const { books, loading, error } = useBooks();
+    const { isPaused } = useCarousel();
     
     const[selectedBook, setSelectedBook] = useState<Book | null>(null);
     const[booksPerRow, setBooksPerRow] = useState(6);
@@ -136,6 +138,7 @@ export default function Library() {
           pauseOnHover={true}
           applyMask={false}
           pauseOnModal={!!selectedBook}
+          paused={isPaused}
           speed="100s"
         >
           {row.map((book) => (

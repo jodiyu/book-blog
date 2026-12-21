@@ -38,6 +38,11 @@ interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   pauseOnModal?: boolean;
 
   /**
+   * Pause the marquee animation from the global playback control.
+   */
+  paused?: boolean;
+
+  /**
    * Pause the marquee animation when the modal opens.
    * @default "50s"
    */
@@ -53,6 +58,7 @@ export default function Marquee({
   className,
   applyMask = true,
   pauseOnModal = false,
+  paused = false,
   speed = "50s",
   ...props
 }: MarqueeProps) {
@@ -80,17 +86,8 @@ export default function Marquee({
             "[animation-direction:reverse]": reverse,
             "animate-marquee-horizontal flex-row": !vertical,
             "animate-marquee-vertical flex-col": vertical,
-          })}
-            style={
-              pauseOnModal 
-                ? { animationPlayState: "paused" }
-                : !pauseOnHover 
-                  ? { animationPlayState: "running" } 
-                  : {} // Let CSS handle it when pauseOnHover is true
-            }
-          /* style={{
-            animationPlayState: pauseOnModal ? "paused" : pauseOnHover ? "running" : "running", // group-hover is a predefined Tailwind interaction, but for dynamic props it is better handled with inline style
-          }} */
+          })          }
+          style={paused || pauseOnModal ? { animationPlayState: "paused" } : undefined}
         >
           {children}
         </div>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from '@/components/Header';
 import { ThemeProvider } from '@/components/ui/theme-provider';
 import { BooksProvider } from '@/contexts/BooksContext';
+import { CarouselProvider } from '@/contexts/CarouselContext';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,8 +46,10 @@ export default function RootLayout({
             disableTransitionOnChange
         >
           <BooksProvider>
-            <Header/>
-            {children}
+            <CarouselProvider>
+              <Header/>
+              {children}
+            </CarouselProvider>
           </BooksProvider>
         </ThemeProvider>
       </body>
