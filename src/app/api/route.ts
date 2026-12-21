@@ -3,10 +3,7 @@ import { books } from '@/db/schema';
 import { NextResponse } from 'next/server';
 // import { isNotNull } from 'drizzle-orm'
 
-
-// Cache the response for 1 hour, revalidate in background
-// Server side cache
-export const revalidate = 3600; // 1 hour in seconds
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
@@ -25,10 +22,18 @@ export async function GET() {
       //.where(isNotNull(books.review)) uncomment this once i figure out stuff
       .orderBy(books.id);
       console.log("Here is api call result:", result)
-      return NextResponse.json(result);
+      return NextResponse.json(result, {
+        headers: { 'Cache-Control': 'no-store, max-age=0' },
+      });
   } catch (err) {
     console.error("Error fetching books: ", err);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Internal server error" },
+      {
+        status: 500,
+        headers: { 'Cache-Control': 'no-store, max-age=0' },
+      },
+    );
 
   }
 }

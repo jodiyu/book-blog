@@ -1,7 +1,6 @@
 export async function getBooks() {
-    // Use revalidate for caching
-    const response = await fetch('/api', { 
-        next: { revalidate: 3600 } // Client-side caching: cache for 1 hour
+    const response = await fetch('/api', {
+        cache: 'no-store',
     });
     
     // Log cache status

@@ -24,14 +24,6 @@ type BooksContextType = {
 };
 
 const BooksContext = createContext<BooksContextType | undefined>(undefined);
-// Client side cache
-const CACHE_KEY = 'books_cache';
-const CACHE_DURATION = 3600000; // 1 hour in milliseconds
-
-type CachedData = {
-    books: Book[];
-    timestamp: number;
-};
 
 export function BooksProvider({ children }: { children: ReactNode }) {
     const [books, setBooks] = useState<Book[]>([]);
@@ -39,36 +31,10 @@ export function BooksProvider({ children }: { children: ReactNode }) {
     const [error, setError] = useState<Error | null>(null);
     const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
 
-    const fetchBooks = async (skipCache = false) => {
+    const fetchBooks = async () => {
         const fetchStart = performance.now();
         console.log('[BooksContext] Starting fetch...');
 
-        // Check cache first
-        if (!skipCache) {
-            try {
-                const cachedData = localStorage.getItem(CACHE_KEY);
-                if (cachedData) {
-                    const parsed: CachedData = JSON.parse(cachedData);
-                    const age = Date.now() - parsed.timestamp;
-
-                    if (age < CACHE_DURATION) {
-                        console.log('[BooksContext] Using cached data, age:', (age / 1000).toFixed(1), 'seconds');
-                        setBooks(parsed.books);
-                        console.log("Here is books", parsed.books)
-                        setLoading(false);
-                        // DON'T set hasLoadedOnce here! Let the component decide when to set it
-                        // This way quote still shows on first page load even with cached data
-                        return;
-                    } else {
-                        console.log('[BooksContext] Cache expired, fetching fresh data');
-                    }
-                }
-            } catch (err) {
-                console.warn('[BooksContext] Cache read failed:', err);
-            }
-        }
-
-        // Fetch from API
         try {
             const data = await getBooks();
             const fetchEnd = performance.now();
@@ -78,15 +44,7 @@ export function BooksProvider({ children }: { children: ReactNode }) {
             console.log('[BooksContext] Books count:', data.length);
 
             setBooks(data);
-            console.log("Here is books", books)
             setHasLoadedOnce(true); // Mark as loaded when fetched from API
-
-            // Save to cache
-            const cacheData: CachedData = {
-                books: data,
-                timestamp: Date.now(),
-            };
-            localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
         } catch (err) {
             console.error('[BooksContext] Error in fetch:', err);
             setError(err as Error);
@@ -103,7 +61,7 @@ export function BooksProvider({ children }: { children: ReactNode }) {
     const refetch = async () => {
         setLoading(true);
         setError(null);
-        await fetchBooks(true); // Skip cache when manually refetching
+        await fetchBooks();
     };
 
     const markAsLoaded = () => {
