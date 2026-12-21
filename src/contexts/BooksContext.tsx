@@ -11,6 +11,7 @@ type Book = {
     review?: string;
     cover: string;
     genre: string;
+    rating: number;
 };
 
 type BooksContextType = {

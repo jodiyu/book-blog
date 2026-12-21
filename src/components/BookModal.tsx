@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import StarRating from "@/components/StarRating";
 
 type Props = {
   book: {
@@ -7,6 +8,7 @@ type Props = {
     author: string;
     quote?: string | null;
     review?: string | null;
+    rating?: number | null;
   };
   onClose: () => void;
 };
@@ -19,6 +21,7 @@ export default function BookModal({ book, onClose }: Props) {
         <div className="mb-1">
           <DialogTitle className="text-xl mb-1 font-georgia">{book.title}</DialogTitle>
           <p className="text-sm text-gray-500 dark:text-gray-500 font-georgia">by {book.author}</p>
+          <StarRating rating={book.rating} className="mt-2" />
         </div>
 
         {/* Scrollable Review Section */}

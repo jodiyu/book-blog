@@ -64,6 +64,13 @@
       "when": 1797582904056,
       "tag": "0008_gifted_marrow",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797583000000,
+      "tag": "0009_mandatory_book_ratings",
+      "breakpoints": true
     }
   ]
 }
