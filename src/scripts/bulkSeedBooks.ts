@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { sql } from 'drizzle-orm';
 import { db } from '../db';
 import { books } from '../db/schema';
 
@@ -127,6 +128,17 @@ async function main() {
     }
     knownTitles.add(normalizedTitle);
     newBooks.push(book);
+  }
+
+  if (newBooks.length > 0) {
+    await db.execute(sql`
+      SELECT setval(
+        pg_get_serial_sequence('books', 'id'),
+        COALESCE(MAX(id), 1),
+        COUNT(*) > 0
+      )
+      FROM books
+    `);
   }
 
   for (let offset = 0; offset < newBooks.length; offset += batchSize) {
