@@ -12,6 +12,7 @@ type Book = {
     cover: string;
     genre: string;
     rating: number;
+    yearRead?: number | null;
 };
 
 type BooksContextType = {

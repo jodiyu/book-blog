@@ -9,6 +9,7 @@ type Props = {
     quote?: string | null;
     review?: string | null;
     rating?: number | null;
+    yearRead?: number | null;
   };
   onClose: () => void;
 };
@@ -22,6 +23,11 @@ export default function BookModal({ book, onClose }: Props) {
           <DialogTitle className="text-xl mb-1 font-georgia">{book.title}</DialogTitle>
           <p className="text-sm text-gray-500 dark:text-gray-500 font-georgia">by {book.author}</p>
           <StarRating rating={book.rating} className="mt-2" />
+          {book.yearRead != null && (
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 font-georgia">
+              Read in {book.yearRead}
+            </p>
+          )}
         </div>
 
         {/* Scrollable Review Section */}

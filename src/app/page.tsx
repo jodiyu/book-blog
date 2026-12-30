@@ -15,33 +15,22 @@ type Book = {
     quote?: string;
     review?: string;
     cover: string;
+    yearRead?: number | null;
 };
 
 // Helper function: Takes in the array of books and the chunk size determined by screen dimensions and returns an array of arrays (chunks) of books
 function chunkBooks<Book>(array: Book[], chunkSize:number): Book[][] {
-    const result: Book[][] = []; 
-    const numRows = Math.floor(array.length/chunkSize); // Number of rows with equal chunk sizes
-    const remainder = array.length - numRows * chunkSize; // Leftover books in the last row
-    for (let i = 0; i < numRows * chunkSize; i += chunkSize) {
+    const result: Book[][] = [];
+    for (let i = 0; i < array.length; i += chunkSize) {
         result.push(array.slice(i, i + chunkSize));
     }
-
-    let j = 0; // index for result arr
-    for (let i = numRows * chunkSize; i < numRows * chunkSize + remainder; i++) {
-      result[j].push(array[i]);
-      j++;
-      if (j == result.length) {
-        j = 0; // reset index
-      } 
-    }
-
     return result;
 }
 
 export default function Library() {
     // Get books from context (cached globally)
     const { books, loading, error } = useBooks();
-    const { isPaused } = useCarousel();
+    const { isPaused, selectedYear } = useCarousel();
     
     const[selectedBook, setSelectedBook] = useState<Book | null>(null);
     const[booksPerRow, setBooksPerRow] = useState(6);
@@ -73,10 +62,10 @@ export default function Library() {
     useEffect(() => {
         const updateBooksPerRow = () => {
             const width = window.innerWidth; // Get the current screen width
-            if (width > 1536) setBooksPerRow(5);
-            else if (width > 1280) setBooksPerRow(4);
-            else if (width > 1024) setBooksPerRow(3);
-            else if (width > 640) setBooksPerRow(2);
+            if (width > 1536) setBooksPerRow(8);
+            else if (width > 1280) setBooksPerRow(7);
+            else if (width > 1024) setBooksPerRow(6);
+            else if (width > 640) setBooksPerRow(5);
             else setBooksPerRow(2);
         };
 
@@ -84,7 +73,10 @@ export default function Library() {
         window.addEventListener('resize', updateBooksPerRow); // Update books per row on screen resize
         return () => window.removeEventListener("resize", updateBooksPerRow);
     }, []);
-    const chunkedBooks = chunkBooks(books, booksPerRow); // Get the array of arrays of book chunks
+    const visibleBooks = selectedYear === null
+      ? books
+      : books.filter((book) => book.yearRead === selectedYear);
+    const chunkedBooks = chunkBooks(visibleBooks, booksPerRow); // Get the array of arrays of book chunks
 
     // Show error state
     if (error) {
@@ -137,6 +129,7 @@ export default function Library() {
           reverse={i % 2 === 0} // Alternating directions for each row
           pauseOnHover={true}
           applyMask={false}
+          repeat={row.length === 1 ? 1 : 5}
           pauseOnModal={!!selectedBook}
           paused={isPaused}
           speed="100s"

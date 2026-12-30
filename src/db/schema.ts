@@ -1,4 +1,4 @@
-import { doublePrecision, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+import { doublePrecision, integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
 // import { relations } from 'drizzle-orm';
 
 // Mapping out the database schema: data and cols
@@ -13,6 +13,7 @@ export const books = pgTable('books', {
   cover: text('cover').notNull(), // Local path under public/
   genre: text('genre').notNull(),
   rating: doublePrecision('rating').notNull(),
+  yearRead: integer('year_read'),
   });
 
 // Essays page

@@ -17,6 +17,7 @@ export async function GET() {
         quote: books.quote,
         genre: books.genre,
         rating: books.rating,
+        yearRead: books.yearRead,
       })
       .from(books)
       //.where(isNotNull(books.review)) uncomment this once i figure out stuff

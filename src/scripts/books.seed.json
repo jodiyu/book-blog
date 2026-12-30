@@ -1,0 +1,11 @@
+[
+    {
+       "title": "The New Book",
+       "author": "Author Name",
+       "cover": "/bookcovers/The_New_Book.jpg",
+       "genre": "Fiction",
+       "rating": 4.5,
+       "quote": "An optional quote",
+       "review": "An optional review"
+     }
+]

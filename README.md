@@ -26,3 +26,25 @@ Book blog platform built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
 ├── db              -> Drizzle ORM schema & migrations
 ├── lib
 ├── scripts         -> Seed functions
+```
+
+## Bulk adding books
+1. Add each cover image to `public/bookcovers/`.
+2. Add book objects to `src/scripts/books.seed.json`:
+   ```json
+   [
+     {
+       "title": "The New Book",
+       "author": "Author Name",
+       "cover": "/bookcovers/The_New_Book.jpg",
+       "genre": "Fiction",
+       "rating": 4.5,
+       "quote": "An optional quote",
+       "review": "An optional review"
+     }
+   ]
+   ```
+   Required fields are `title`, `author`, `cover`, `genre`, and `rating`. Ratings must use half-star increments from 1 to 5; `quote` and `review` are optional.
+3. Run `npm run seed-books`. To use another JSON file, run `npm run seed-books -- path/to/books.json`.
+
+The script validates every row and confirms each cover exists before writing. It inserts books in batches and skips titles already in the database (case-insensitive), so it can be safely rerun.
