@@ -123,18 +123,8 @@ export default function Library() {
 
     return (
     <div className="space-y-6 p-6 overflow-x-hidden animate-fade-in-blur">
-      {chunkedBooks.map((row, i) => (
-        <Marquee
-          key={i}
-          reverse={i % 2 === 0} // Alternating directions for each row
-          pauseOnHover={true}
-          applyMask={false}
-          repeat={row.length === 1 ? 1 : 5}
-          pauseOnModal={!!selectedBook}
-          paused={isPaused}
-          speed="100s"
-        >
-          {row.map((book) => (
+      {chunkedBooks.map((row, i) => {
+        const rowBooks = row.map((book) => (
             <div key={book.id} className="flex flex-col px-3 items-center">
               <CaseStudyCard
                 image={book.cover}
@@ -145,9 +135,30 @@ export default function Library() {
                 <p className="text-xs text-gray-600 dark:text-gray-300 truncate font-serif">{book.author}</p>
               </div>
             </div>
-          ))}
-        </Marquee>
-      ))}
+        ));
+
+        if (selectedYear !== null) {
+          return (
+            <div key={i} className="flex flex-wrap justify-center">
+              {rowBooks}
+            </div>
+          );
+        }
+
+        return (
+          <Marquee
+            key={i}
+            reverse={i % 2 === 0}
+            pauseOnHover={true}
+            applyMask={false}
+            pauseOnModal={!!selectedBook}
+            paused={isPaused}
+            speed="100s"
+          >
+            {rowBooks}
+          </Marquee>
+        );
+      })}
       {selectedBook && (
         <BookModal key={selectedBook.id} book={selectedBook} onClose={() => setSelectedBook(null)} />
       )}
