@@ -121,31 +121,31 @@ export default function Library() {
     //   );
     // }
 
+    const renderBook = (book: Book) => (
+      <div key={book.id} className="flex flex-col items-center">
+        <CaseStudyCard
+          image={book.cover}
+          onClick={() => setSelectedBook(book)}
+        />
+        <div className="mt-2 text-center">
+          <h3 className="text-sm font-medium break-normal max-w-[200px] mx-auto">{book.title}</h3>
+          <p className="text-xs text-gray-600 dark:text-gray-300 truncate font-serif">{book.author}</p>
+        </div>
+      </div>
+    );
+
     return (
     <div className="space-y-6 p-6 overflow-x-hidden animate-fade-in-blur">
-      {chunkedBooks.map((row, i) => {
-        const rowBooks = row.map((book) => (
-            <div key={book.id} className="flex flex-col px-3 items-center">
-              <CaseStudyCard
-                image={book.cover}
-                onClick={() => setSelectedBook(book)}
-                />
-              <div className="mt-2 text-center">
-                <h3 className="text-sm font-medium break-normal max-w-[200px] mx-auto">{book.title}</h3>
-                <p className="text-xs text-gray-600 dark:text-gray-300 truncate font-serif">{book.author}</p>
-              </div>
+      {selectedYear !== null ? (
+        <div className="flex flex-wrap justify-center gap-x-2 gap-y-6">
+          {visibleBooks.map((book) => (
+            <div key={book.id} className="w-44 flex-none">
+              {renderBook(book)}
             </div>
-        ));
-
-        if (selectedYear !== null) {
-          return (
-            <div key={i} className="flex flex-wrap justify-center">
-              {rowBooks}
-            </div>
-          );
-        }
-
-        return (
+          ))}
+        </div>
+      ) : (
+        chunkedBooks.map((row, i) => (
           <Marquee
             key={i}
             reverse={i % 2 === 0}
@@ -155,10 +155,10 @@ export default function Library() {
             paused={isPaused}
             speed="100s"
           >
-            {rowBooks}
+            {row.map(renderBook)}
           </Marquee>
-        );
-      })}
+        ))
+      )}
       {selectedBook && (
         <BookModal key={selectedBook.id} book={selectedBook} onClose={() => setSelectedBook(null)} />
       )}
